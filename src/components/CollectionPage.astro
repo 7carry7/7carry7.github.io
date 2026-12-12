@@ -1,0 +1,26 @@
+---
+import type { CollectionKey } from 'astro:content';
+import EntryList from './EntryList.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { publishedEntries } from '../lib/content';
+
+interface Props {
+  collection: CollectionKey;
+  title: string;
+  intro: string;
+}
+
+const { collection, title, intro } = Astro.props;
+const entries = await publishedEntries(collection);
+---
+
+<SiteLayout title={title} description={intro}>
+  <header class="page-heading">
+    <h1>{title}</h1>
+    <p>{intro}</p>
+  </header>
+  <section aria-labelledby="entry-list-heading">
+    <h2 id="entry-list-heading" class="visually-hidden">全部{title}</h2>
+    <EntryList entries={entries} />
+  </section>
+</SiteLayout>

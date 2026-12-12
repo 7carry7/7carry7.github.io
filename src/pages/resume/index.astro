@@ -1,0 +1,92 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { education, profile, work } from '../../resume';
+
+const sections = [
+  { id: 'education', title: '教育经历', entries: education },
+  { id: 'work', title: '工作经历', entries: work },
+];
+---
+
+<SiteLayout title="简历" description={`${profile.name} 的个人信息、教育经历和工作经历。`}>
+  <header class="page-heading">
+    <h1>个人简历</h1>
+  </header>
+
+  <section aria-labelledby="profile">
+    <h2 id="profile">个人信息</h2>
+    <div>
+      <p class="name">{profile.name}</p>
+      {profile.summary && <p>{profile.summary}</p>}
+      {(profile.location || profile.email) && (
+        <div class="contact">
+          {profile.location && <span>{profile.location}</span>}
+          {profile.email && <a href={`mailto:${profile.email}`}>{profile.email}</a>}
+        </div>
+      )}
+    </div>
+  </section>
+
+  {sections.map(({ id, title, entries }) => (
+    <section aria-labelledby={id}>
+      <h2 id={id}>{title}</h2>
+      {entries.length === 0 ? (
+        <p class="empty">暂未填写</p>
+      ) : (
+        <ol>
+          {entries.map(({ period, organization, role, highlights }) => (
+            <li>
+              <header>
+                <h3>{organization}</h3>
+                <span class="period">{period}</span>
+              </header>
+              <p>{role}</p>
+              {highlights?.length ? (
+                <ul>{highlights.map((item) => <li>{item}</li>)}</ul>
+              ) : null}
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  ))}
+</SiteLayout>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: 25% minmax(0, 1fr);
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: clamp(1.6rem, 4vw, 2.75rem);
+    border-top: 1px solid var(--rule);
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  h2, h3, .name { color: var(--ink); line-height: 1.35; }
+  h2 { font-size: clamp(1.45rem, 2.8vw, 2rem); }
+  h3, .name { font: bold 1.4rem/1.35 var(--display); }
+  .name + p, li > p { margin-top: 0.4rem; }
+  .empty, .period, .contact { color: var(--muted); }
+  .contact, li > header {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.25rem;
+  }
+  .contact { margin-top: 0.8rem; font-size: 0.92rem; }
+  ol { list-style: none; padding: 0; margin: 0; }
+  ol > li + li {
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  li > header { justify-content: space-between; }
+  .period { font: 0.87rem/1.7 var(--mono); }
+  ul { padding-left: 1.25rem; margin-top: 0.7rem; }
+
+  @media (max-width: 43rem) {
+    section { grid-template-columns: 1fr; }
+    li > header { flex-direction: column; align-items: stretch; }
+  }
+</style>

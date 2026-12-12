@@ -1,0 +1,12 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { sitePath } from '../site';
+---
+
+<SiteLayout title="页面未找到">
+  <header class="page-heading">
+    <h1>页面未找到</h1>
+    <p>请检查网址，或从首页重新浏览。</p>
+    <a class="button" href={sitePath()}>返回首页</a>
+  </header>
+</SiteLayout>

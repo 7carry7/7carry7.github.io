@@ -1,0 +1,239 @@
+:root {
+  color-scheme: dark;
+  --paper: #111;
+  --ink: #ededed;
+  --text: #d0d0d0;
+  --muted: #aaa;
+  --line: #333;
+  --rule: #595959;
+  --surface: #1e1e1e;
+  --display: "Source Han Serif SC", "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
+  --body: system-ui, "Microsoft YaHei", sans-serif;
+  --mono: "Cascadia Mono", Consolas, monospace;
+  font-family: var(--body);
+  color: var(--ink);
+  background: var(--paper);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  line-height: 1.7;
+}
+
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); }
+a {
+  color: var(--ink);
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.25em;
+}
+a:hover, a:focus-visible { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+::selection { color: var(--paper); background: var(--ink); }
+img { display: block; max-width: 100%; height: auto; }
+
+.shell {
+  width: min(100% - 3rem, 64rem);
+  margin-inline: auto;
+}
+
+main.shell { flex: 1; }
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto auto 1rem;
+  padding: 0.5rem 0.9rem;
+  background: var(--paper);
+  transform: translateY(-140%);
+}
+.skip-link:focus { transform: translateY(0); }
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem 2rem;
+  padding-block: 1.05rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.header-inner nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; }
+.header-inner nav a {
+  padding-block: 0.25rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+.header-inner nav a:is(:hover, :focus-visible, .active) {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.hero {
+  padding-block: clamp(3.75rem, 10vw, 8rem) clamp(3.5rem, 7vw, 5.75rem);
+}
+
+.hero h1, .page-heading h1 {
+  font-size: clamp(2.45rem, 6.7vw, 5.8rem);
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.hero h1 { text-wrap: balance; }
+
+.hero p, .page-heading > p {
+  max-width: 40rem;
+  margin-top: 1.35rem;
+  color: var(--text);
+}
+
+.hero p { max-width: 33rem; font-size: clamp(1rem, 1.6vw, 1.17rem); }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1.5rem;
+  margin-top: 1.65rem;
+}
+.hero .actions, .section-heading a, .back-link { font-size: 0.9rem; }
+.button {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--rule);
+  text-decoration: none;
+}
+.button:hover { background: var(--surface); border-color: var(--muted); }
+
+.home-section {
+  padding-block-start: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+.home-section + .home-section { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-bottom: 1rem;
+}
+.section-heading h2 { font-size: clamp(1.8rem, 3.2vw, 2.55rem); line-height: 1.2; }
+.section-heading a { padding-block: 0.25rem; }
+
+.entry-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.6rem 1.65rem;
+  padding-block: 1.45rem;
+  border-top: 1px solid var(--line);
+}
+
+.entry:has(.entry-cover) {
+  grid-template-columns: 7rem minmax(0, 1fr) minmax(10rem, 28%);
+}
+.entry-cover, .detail-cover { border: 1px solid var(--line); }
+.entry-cover { width: 100%; filter: grayscale(1) brightness(0.88); }
+
+.entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.entry-meta time { font-family: var(--mono); }
+.entry > .entry-meta { gap: 0.2rem 0.65rem; padding-block-start: 0.22rem; }
+.entry h3 { font-size: clamp(1.15rem, 2vw, 1.55rem); line-height: 1.35; overflow-wrap: anywhere; }
+.entry h3 a { text-decoration-color: transparent; }
+.entry h3 a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.entry-copy p { margin-top: 0.35rem; color: var(--text); }
+.entry-copy .tags, .tags { color: var(--muted); font-size: 0.82rem; }
+.empty-state { color: var(--muted); padding-block: 1rem; }
+
+.page-heading {
+  padding-block: clamp(3rem, 7.5vw, 6rem) 2.5rem;
+}
+.page-heading > .button { margin-top: 1.1rem; }
+.reading { max-width: 43rem; margin-inline: auto; }
+.reading .page-heading {
+  padding-block-end: 1.85rem;
+  margin-block-end: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+.reading h1 { margin-top: 0.65rem; font-size: clamp(2.1rem, 5vw, 3.65rem); }
+.reading .tags { margin-top: 0.65rem; }
+.back-link { display: inline-block; margin-bottom: 1.4rem; color: var(--muted); }
+.back-link:is(:hover, :focus-visible) { color: var(--ink); }
+.detail-cover { margin-bottom: 1.85rem; }
+
+.prose {
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+.prose > * + * { margin-top: 1.1rem; }
+.prose h2, .prose h3 { margin-top: 2rem; color: var(--ink); line-height: 1.4; }
+.prose pre { overflow-x: auto; padding: 1rem; border: 1px solid var(--line); }
+.prose :not(pre) > code {
+  padding: 0.12em 0.3em;
+  background: var(--surface);
+}
+.prose blockquote {
+  margin-inline: 0;
+  padding-inline-start: 1rem;
+  color: var(--muted);
+  border-inline-start: 2px solid var(--rule);
+}
+
+.site-footer {
+  margin-top: 4rem;
+  padding-block: 1.1rem 1.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 43rem) {
+  .shell { width: calc(100% - 2rem); }
+  .header-inner { gap: 0.4rem 1rem; }
+  .header-inner nav { column-gap: 1rem; }
+  .entry,
+  .entry:has(.entry-cover) { grid-template-columns: 1fr; }
+  .entry > .entry-meta { padding-block-start: 0; }
+  .entry-cover { width: min(100%, 24rem); margin-top: 0.4rem; }
+}

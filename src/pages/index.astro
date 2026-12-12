@@ -1,0 +1,47 @@
+---
+import EntryList from '../components/EntryList.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { publishedEntries } from '../lib/content';
+import { site, sitePath } from '../site';
+
+const [projects, blog, notes] = await Promise.all([
+  publishedEntries('projects'),
+  publishedEntries('blog'),
+  publishedEntries('notes'),
+]);
+---
+
+<SiteLayout>
+  <header class="hero">
+    <h1>你好，我是{site.name}</h1>
+    <p>{site.introduction}</p>
+    <div class="actions">
+      <a href={sitePath('projects/')}>看我的项目 <span aria-hidden="true">→</span></a>
+      <a href={sitePath('blog/')}>阅读博客 <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <section class="home-section" aria-labelledby="projects-heading">
+    <div class="section-heading">
+      <h2 id="projects-heading">项目作品</h2>
+      <a href={sitePath('projects/')}>全部项目 <span aria-hidden="true">→</span></a>
+    </div>
+    <EntryList entries={projects.slice(0, 2)} />
+  </section>
+
+  <section class="home-section" aria-labelledby="blog-heading">
+    <div class="section-heading">
+      <h2 id="blog-heading">近期文章</h2>
+      <a href={sitePath('blog/')}>全部文章 <span aria-hidden="true">→</span></a>
+    </div>
+    <EntryList entries={blog.slice(0, 3)} />
+  </section>
+
+  <section class="home-section" aria-labelledby="notes-heading">
+    <div class="section-heading">
+      <h2 id="notes-heading">随手想法</h2>
+      <a href={sitePath('notes/')}>全部想法 <span aria-hidden="true">→</span></a>
+    </div>
+    <EntryList entries={notes.slice(0, 3)} />
+  </section>
+</SiteLayout>

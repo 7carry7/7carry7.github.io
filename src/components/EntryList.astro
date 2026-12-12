@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry, CollectionKey } from 'astro:content';
+import { sitePath } from '../site';
+
+interface Props {
+  entries: CollectionEntry<CollectionKey>[];
+}
+
+const { entries } = Astro.props;
+---
+
+{entries.length ? (
+  <ul class="entry-list">
+    {entries.map((entry) => {
+      const { collection, id, data } = entry;
+      const project = collection === 'projects' ? entry.data : undefined;
+      const href = sitePath(`${collection}/${id}/`);
+      return (
+        <li class="entry">
+          <div class="entry-meta">
+            <time datetime={data.date}>{data.date}</time>
+            {project && <span>{project.status}</span>}
+          </div>
+          <div class="entry-copy">
+            <h3><a href={href}>{data.title}</a></h3>
+            <p>{data.summary}</p>
+            {data.tags.length > 0 && <p class="tags">{data.tags.join(' · ')}</p>}
+          </div>
+          {project?.cover && (
+            <Image class="entry-cover" src={project.cover} alt={project.coverAlt ?? ''} width={640} />
+          )}
+        </li>
+      );
+    })}
+  </ul>
+) : (
+  <p class="empty-state">这个栏目暂时还没有发布内容。</p>
+)}

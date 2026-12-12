@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry, type CollectionKey } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { navigation, sitePath } from '../site';
+
+interface Props {
+  entry: CollectionEntry<CollectionKey>;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const project = entry.collection === 'projects' ? entry.data : undefined;
+const section = navigation.find(({ path }) => path === `${entry.collection}/`);
+---
+
+<SiteLayout title={data.title} description={data.summary}>
+  <article class="reading">
+    <header class="page-heading">
+      <a class="back-link" href={sitePath(`${entry.collection}/`)}>← 返回{section?.label ?? '列表'}</a>
+      <div class="entry-meta">
+        <time datetime={data.date}>{data.date}</time>
+        {project && <span>{project.status}</span>}
+      </div>
+      <h1>{data.title}</h1>
+      <p>{data.summary}</p>
+      {data.tags.length > 0 && <p class="tags">{data.tags.join(' · ')}</p>}
+      {project && (project.repo || project.demo) && (
+        <div class="actions">
+          {project.repo && <a class="button" href={project.repo}>查看源码</a>}
+          {project.demo && <a class="button" href={project.demo}>在线演示</a>}
+        </div>
+      )}
+    </header>
+    {project?.cover && <Image class="detail-cover" src={project.cover} alt={project.coverAlt ?? ''} />}
+    <div class="prose"><Content /></div>
+  </article>
+</SiteLayout>
