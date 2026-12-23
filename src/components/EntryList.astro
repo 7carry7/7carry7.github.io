@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry, CollectionKey } from 'astro:content';
 import { sitePath } from '../site';
+import Views from './Views.astro';
 
 interface Props {
   entries: CollectionEntry<CollectionKey>[];
@@ -20,6 +21,7 @@ const { entries } = Astro.props;
         <li class="entry">
           <div class="entry-meta">
             <time datetime={data.date}>{data.date}</time>
+            <Views path={href} />
             {project && <span>{project.status}</span>}
           </div>
           <div class="entry-copy">

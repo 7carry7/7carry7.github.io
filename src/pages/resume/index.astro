@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import Views from '../../components/Views.astro';
 import { education, profile, work } from '../../resume';
 
 const sections = [
@@ -11,6 +12,7 @@ const sections = [
 <SiteLayout title="简历" description={`${profile.name} 的个人信息、教育经历和工作经历。`}>
   <header class="page-heading">
     <h1>个人简历</h1>
+    <Views />
   </header>
 
   <section aria-labelledby="profile">

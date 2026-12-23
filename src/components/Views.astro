@@ -1,0 +1,50 @@
+---
+interface Props { path?: string; siteTotal?: boolean }
+const { path, siteTotal = false } = Astro.props;
+const key = decodeURIComponent(path ?? Astro.url.pathname);
+---
+<span class="views" hidden data-view-path={key} data-hit={path ? undefined : 'yes'} data-site-total={siteTotal ? 'yes' : undefined}>
+  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none">
+    <path d="M1.8 12Q12 -3 22.2 12Q12 27 1.8 12Z"/><circle cx="12" cy="12" r="3.2"/>
+  </svg>
+  {siteTotal && <span>全站累计</span>}<span class="total"></span>次浏览
+</span>
+
+<script>
+  import { site } from '../site';
+  // Astro 每个页面只加载一次组件脚本。只在首批请求附带本页的计数。
+  async function loadViews() {
+    const local = ['localhost', '127.0.0.1'].includes(location.hostname);
+    const endpoint = local && import.meta.env.DEV ? 'http://127.0.0.1:8787/views'
+      : import.meta.env.PROD && location.origin === new URL(import.meta.env.SITE).origin
+        ? site.viewsEndpoint : '';
+    if (!endpoint) return;
+    const labels = Array.from(document.querySelectorAll<HTMLElement>('[data-view-path]'));
+    const hit = labels.find(el => el.dataset.hit)?.dataset.viewPath;
+    const includeSiteTotal = labels.some(el => el.dataset.siteTotal);
+    const paths = [...new Set(labels.filter(el => !el.dataset.hit).map(el => el.dataset.viewPath!))];
+    if (!hit && !paths.length) return;
+    const format = new Intl.NumberFormat('zh-CN');
+    for (let i = 0; i === 0 || i < paths.length; i += 50) {
+      const response = await fetch(endpoint, {
+        method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          hit: i === 0 ? hit : undefined,
+          paths: paths.slice(i, i + 50),
+          includeSiteTotal: i === 0 && includeSiteTotal,
+        }),
+        signal: AbortSignal.timeout(5000),
+      });
+      if (!response.ok) return;
+      const counts = await response.json();
+      for (const label of labels) {
+        const count = counts[label.dataset.siteTotal ? 'siteTotal' : label.dataset.viewPath!];
+        if (!Number.isSafeInteger(count) || count < 0) continue;
+        label.querySelector('.total')!.textContent = format.format(count);
+        label.hidden = false;
+      }
+    }
+  }
+  void loadViews().catch(() => { /* 统计不可用时保持隐藏 */ });
+</script>

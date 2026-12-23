@@ -167,6 +167,27 @@ main.shell { flex: 1; }
 }
 
 .entry-meta time { font-family: var(--mono); }
+.views:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+.views .total { font: 0.88rem var(--mono); color: #ccc; }
+.hero .views { margin-left: auto; }
+.page-heading > .views { margin-top: 1.25rem; }
+.view-divider:has(+ [hidden]) { display: none; }
+.entry-meta { align-items: center; }
+.entry .views { font-size: 0.77rem; gap: 0.25rem; }
+.entry .views .total { font-size: 0.82rem; }
+@media (width > 43rem) {
+  .entry .views { flex-basis: 100%; }
+}
+@media (max-width: 32rem) {
+  .hero .views { flex-basis: 100%; margin: 0; }
+}
 .entry > .entry-meta { gap: 0.2rem 0.65rem; padding-block-start: 0.22rem; }
 .entry h3 { font-size: clamp(1.15rem, 2vw, 1.55rem); line-height: 1.35; overflow-wrap: anywhere; }
 .entry h3 a { text-decoration-color: transparent; }

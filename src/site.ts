@@ -1,5 +1,6 @@
 export const site = {
   name: 'Chencd',
+  viewsEndpoint: 'https://personalweb-views.personalweb-views.workers.dev/views',
   description: '我的项目、博客、思考。',
   introduction: '思考固然重要，但行动才是灵魂',
 };

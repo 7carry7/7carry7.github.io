@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "personalweb-views",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "vars": { "SITE_ORIGIN": "https://7carry7.github.io" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "personalweb-views-db",
+      "database_id": "912ddc3a-77e7-460a-9cef-57d94c9d25af"
+    }
+  ]
+}

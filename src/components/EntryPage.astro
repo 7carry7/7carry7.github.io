@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { render, type CollectionEntry, type CollectionKey } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import Views from './Views.astro';
 import { navigation, sitePath } from '../site';
 
 interface Props {
@@ -22,6 +23,8 @@ const section = navigation.find(({ path }) => path === `${entry.collection}/`);
       <div class="entry-meta">
         <time datetime={data.date}>{data.date}</time>
         {project && <span>{project.status}</span>}
+        <span class="view-divider" aria-hidden="true">·</span>
+        <Views />
       </div>
       <h1>{data.title}</h1>
       <p>{data.summary}</p>

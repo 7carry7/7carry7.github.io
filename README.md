@@ -4,6 +4,8 @@
 
 **[从零搭建与发布教程](教程.md)**
 
+**[启用和维护浏览量统计](counter/README.md)**。网站使用 Cloudflare Workers 和 D1 记录浏览量。未配置时自动隐藏。
+
 ## 运行示例
 
 在 PowerShell 中打开 `PersonalWeb`，使用 Node.js 24 LTS：
