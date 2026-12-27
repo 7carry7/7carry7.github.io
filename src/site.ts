@@ -9,7 +9,7 @@ export const navigation = [
   { path: 'blog/', label: '博客' },
   { path: 'notes/', label: '想法' },
   { path: 'projects/', label: '项目' },
-  { path: 'resume/', label: '简历' },
+  { path: 'resume/', label: '个人介绍' },
 ];
 
 export function sitePath(path = '') {
