@@ -2,7 +2,7 @@ import { site } from './site';
 
 // 只填写希望公开的资料。可将 site.name 和 site.introduction 换成简历专用的文字。
 export const profile = {
-  name: site.name,
+  // name: site.name,
   summary: "Hello everyone! I'm ChenCD, a second-year master's student at the School of Computer Science, Northwestern Polytechnical University. My research focuses on physiological signal processing, and I am committed to building intelligent agents for personal physiological states based on contactless sensing. I am currently exploring areas such as backend development and agent development, and I am looking for ongoing internships and summer internships in related fields. I welcome all connections—to discuss research, share thoughts on internships and job hunting, or exchange reflections and feelings about life.The road ahead is long and arduous; I will search high and low.",
   location: "Xi'an, China",
   email: 'ChenCD2026@outlook.com',
