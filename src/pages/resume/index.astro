@@ -19,7 +19,7 @@ const sections = [
     <h2 id="profile">个人信息</h2>
     <div>
       <p class="name">{profile.name}</p>
-      {profile.summary && <p>{profile.summary}</p>}
+      {profile.summary && <p class="summary">{profile.summary}</p>}
       {(profile.location || profile.email) && (
         <div class="contact">
           {profile.location && <span>{profile.location}</span>}
@@ -69,6 +69,7 @@ const sections = [
   h2 { font-size: clamp(1.45rem, 2.8vw, 2rem); }
   h3, .name { font: bold 1.4rem/1.35 var(--display); }
   .name + p, li > p { margin-top: 0.4rem; }
+  .summary { white-space: pre-line; }
   .empty, .period, .contact { color: var(--muted); }
   .contact, li > header {
     display: flex;
